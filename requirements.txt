@@ -1,0 +1,13 @@
+
+pyresparser #done
+streamlit #done
+pandas #done
+pafy #done
+plotly #done
+pymysql
+streamlit-tags
+Pillow
+youtube-dl #done
+nltk #done
+pdfminer3 #done
+spacy==2.3.5 

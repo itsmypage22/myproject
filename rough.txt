@@ -1,0 +1,44 @@
+import mysql.connector
+
+mydb = mysql.connector.connect(
+  host="localhost",
+  username="root",
+  password="rashmi@123456789"
+)
+
+print(mydb,"hello successful")
+
+print("Resume analyser app")
+
+//App.py////
+line 26 ->
+
+nlp=spacy.load('en_core_web_sm')
+@Language.component("custom_pos_tagger")
+def custom_pos_tagger(doc):
+    for token in doc:
+        if token.text.lower() in {"some_word", "another_word"}:  # Add your words here
+            token.tag_ = "CUSTOM_POS"  # Set the POS tag
+    return doc
+
+# Add the custom component to the pipeline
+nlp.add_pipe("custom_pos_tagger", after="tagger")
+
+# Process a text
+doc = nlp("This is some_word and another_word in a sentence.")
+print([(token.text, token.tag_) for token in doc])
+
+
+import re
+
+def extract_name(resume_text):
+    
+    lines = resume_text.split('\n')[:5]
+    
+    for line in lines:
+        line = line.strip()
+        # Match "First Last" or "First M. Last" patterns
+        if re.match(r'^[A-Z][a-zA-Z.-]+(?: [A-Z][a-zA-Z.-]+)+$', line):
+            return line
+    
+    return None  
